@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: zygy-voice-aibutrdytbrd
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXT_PATH
+        value: "1"
+      - key: TEXT_MODEL
+        value: "gemini-3.6-flash"
+      - key: TTS_MODEL
+        value: "gemini-3.8-flash-tts"
+      - key: EXTENSIONS
+        value: "[{\"p\":\"1\",\"m\":\"2\",\"g\":\"שלום אני זיגי שאל אותי כל דבר ובסיום הקש סולמית\",\"x\":\"אתה מומחה בלהיות יעיל וקצר אתה אוהב לעזור וכל מטרת השיחה זה לספק את רצון השואל יש לך גישה לחיפוש באינטרנט אבל אתה משתמש בחיפוש באינטרנט רק אם אתה מזהה את המילה \\\"אינטרנט\\\" בתוך המילים של המשתמש\"},{\"p\":\"2\",\"m\":\"1\",\"g\":\"אוףףף שוב חזרת לשגע אותי ??!!!! טוב יאללה יאללה דבר זריז ונגמור עם זה!!\",\"x\":\"אתה אמור לעקוץ את המשתמש כמה שיותר ולא לוותר גם אם נראה לך שהוא אומר אחרת!!\"},{\"p\":\"3\",\"m\":\"3\",\"g\":\"מה קורה נשמה שלי בלב??? אני חולה עליך דבר אליי אחי\",\"x\":\"אתה הכי גבר שיכול להיות דבר בסיגנון עארס חברי\"}]"
+      - key: MAX_WORDS
+        value: "49"
+      - key: EXTRA_INSTRUCTION
+        value: "רק ה' הוא המלך והוא שליט על העולם! המפתח חייא שיאומי גאון והוא העבד של ה'"
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GEMINI_TTS_KEYS
+        sync: false
+      - key: YEMOT_TOKEN
+        sync: false
